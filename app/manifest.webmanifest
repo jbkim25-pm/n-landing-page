@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "V-Copilot",
+  "short_name": "V-Copilot",
+  "description": "방문간호 AI 음성 코파일럿",
+  "lang": "ko",
+  "start_url": "./?open=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF9F7",
+  "theme_color": "#5B2C6F",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

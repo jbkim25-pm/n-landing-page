@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-Copilot</title>
+<meta name="description" content="V-Copilot 아이콘을 휴대폰 홈 화면에 추가하는 페이지입니다.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5B2C6F">
+<meta name="apple-mobile-web-app-title" content="V-Copilot">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<script>
+  // 홈 화면 아이콘으로 열면 바로 V-Copilot으로 넘어가고, 처음 방문하면 추가 방법을 보여 준다.
+  var APP_URL = 'https://v-copilot.streamlit.app/';
+  var ua = navigator.userAgent;
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  var isKakao = /KAKAOTALK/i.test(ua);
+  (function () {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var reloaded = !!nav && nav.type === 'reload';
+    var standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+    var fromIcon = /[?&]open=1(&|$)/.test(location.search);
+    if (standalone || (fromIcon && !reloaded)) {
+      document.documentElement.className = 'opening';
+      location.replace(APP_URL);
+      return;
+    }
+    if (isIOS) {
+      // 아이폰은 지금 열린 주소를 그대로 아이콘에 저장하므로, 저장될 주소를 "바로 열기" 주소로 바꿔 둔다.
+      // manifest는 넣지 않는다. 넣으면 앱이 Safari가 아닌 별도 창에서 열린다.
+      if (!isKakao) history.replaceState(null, '', location.pathname + '?open=1');
+    } else {
+      var link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = 'manifest.webmanifest';
+      document.head.appendChild(link);
+    }
+  })();
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 40px 20px; background: #FAF9F7; color: #1F1B16;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 17px; line-height: 1.6; word-break: keep-all;
+  }
+  main { max-width: 420px; margin: 0 auto; }
+  .app { text-align: center; }
+  .app img { width: 96px; height: 96px; display: block; margin: 0 auto 16px; }
+  h1 { font-size: 24px; line-height: 1.35; margin: 0 0 8px; }
+  p { margin: 0; }
+  .sub { color: #5f5866; }
+  section { background: #fff; border: 1px solid #e6dfe8; border-radius: 16px; padding: 20px; margin-top: 24px; }
+  h2 { font-size: 18px; margin: 0 0 10px; }
+  ol { margin: 0; padding-left: 22px; }
+  li + li { margin-top: 8px; }
+  .note { margin-top: 12px; font-size: 15px; color: #5f5866; }
+  .btn {
+    display: block; width: 100%; min-height: 52px; padding: 13px 16px; margin-top: 16px; border: 1px solid #5B2C6F; border-radius: 12px;
+    background: #5B2C6F; color: #fff; font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer;
+  }
+  .btn.line { background: transparent; color: #5B2C6F; }
+  .btn:focus-visible { outline: 3px solid #c79bd0; outline-offset: 3px; }
+  [hidden], .opening main { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="app">
+    <img src="icon-192.png" alt="V-Copilot 아이콘" width="96" height="96">
+    <h1>V-Copilot을 홈 화면에 추가하세요</h1>
+    <p class="sub">추가한 아이콘을 누르면 V-Copilot이 바로 열립니다.</p>
+  </div>
+
+  <section id="kakao" hidden>
+    <h2>먼저 인터넷 앱에서 열어 주세요</h2>
+    <p>카카오톡 안에서는 홈 화면에 추가할 수 없습니다.</p>
+    <a class="btn" id="external" href="#">인터넷 앱에서 열기</a>
+  </section>
+
+  <section id="ios" hidden>
+    <h2>아이폰 (Safari)</h2>
+    <ol>
+      <li>Safari의 <b>공유</b> 버튼(네모에서 위로 나가는 화살표)을 누릅니다. 안 보이면 <b>⋯</b>을 먼저 누릅니다.</li>
+      <li><b>홈 화면에 추가</b>를 누릅니다.</li>
+      <li><b>웹 앱으로 열기</b> 스위치가 보이면 끕니다.</li>
+      <li><b>추가</b>를 누릅니다.</li>
+    </ol>
+  </section>
+
+  <section id="android" hidden>
+    <h2>안드로이드 (Chrome)</h2>
+    <button class="btn" id="install" type="button" hidden>홈 화면에 추가</button>
+    <ol id="android-steps">
+      <li>Chrome 오른쪽 위 <b>⋮</b> 메뉴를 누릅니다.</li>
+      <li><b>홈 화면에 추가</b>를 누릅니다.</li>
+      <li><b>설치</b> 또는 <b>추가</b>를 누릅니다.</li>
+    </ol>
+  </section>
+
+  <p class="note">예전에 추가한 아이콘은 길게 눌러 삭제하셔도 됩니다.</p>
+  <a class="btn line" href="https://v-copilot.streamlit.app/">추가하지 않고 V-Copilot 열기</a>
+</main>
+<script>
+  function show(id, on) { document.getElementById(id).hidden = !on; }
+  if (isKakao) {
+    show('kakao', true);
+    document.getElementById('external').href =
+      'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.origin + location.pathname);
+  } else {
+    show('ios', isIOS || !isAndroid);
+    show('android', !isIOS);
+  }
+  var installPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    if (!isAndroid) return;
+    e.preventDefault();
+    installPrompt = e;
+    show('install', true);
+    show('android-steps', false);
+  });
+  document.getElementById('install').addEventListener('click', function () {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    installPrompt = null;
+    show('install', false);
+    show('android-steps', true);
+  });
+</script>
+</body>
+</html>
