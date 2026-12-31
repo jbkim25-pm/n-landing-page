@@ -12,7 +12,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <script>
   // 홈 화면 아이콘으로 열면 바로 V-Copilot으로 넘어가고, 처음 방문하면 추가 방법을 보여 준다.
-  var APP_URL = 'https://v-copilot.streamlit.app/';
+  // ?embed=true: 화면 아래 빨간 Streamlit 버튼과 GitHub 아이콘 대신 얇은 회색 띠만 보이게 한다.
+  var APP_URL = 'https://v-copilot.streamlit.app/?embed=true';
   var ua = navigator.userAgent;
   var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var isAndroid = /Android/.test(ua);
@@ -101,7 +102,7 @@
   </section>
 
   <p class="note">예전에 추가한 아이콘은 길게 눌러 삭제하셔도 됩니다.</p>
-  <a class="btn line" href="https://v-copilot.streamlit.app/">추가하지 않고 V-Copilot 열기</a>
+  <a class="btn line" href="https://v-copilot.streamlit.app/?embed=true">추가하지 않고 V-Copilot 열기</a>
 </main>
 <script>
   function show(id, on) { document.getElementById(id).hidden = !on; }
